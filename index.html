@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MERGO — PDF Merger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<nav id="navbar">
+  <a class="nav-logo" href="#home">MERG<span>O</span></a>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" onclick="closeNav()">Home</a></li>
+    <li><a href="#features" onclick="closeNav()">Features</a></li>
+    <li><a href="#merge" onclick="closeNav()">Merge</a></li>
+    <li><a href="#how" onclick="closeNav()">How It Works</a></li>
+    <li><a href="#about" onclick="closeNav()">About</a></li>
+    <li><a href="#merge" class="nav-cta" onclick="closeNav()">Start Merging</a></li>
+  </ul>
+</nav>
+
+<section id="home">
+  <div class="hero-scratch"></div>
+  <div class="hero-bg-text" aria-hidden="true">MERGE</div>
+  <div class="hero-content">
+    <div class="hero-tag"><span class="tag-dot"></span>PDF Merger · Browser-Based · Zero Upload</div>
+    <h1 class="hero-title">
+      Merge Every<br>
+      <em>Document</em><br>
+      <span class="outline">ASAP</span>
+    </h1>
+    <p class="hero-sub">Combine PDFs, select exact pages, reorder files — all processed locally. Nothing leaves your device.</p>
+    <div class="hero-btns">
+      <a href="#merge" class="btn-primary">Start Merging</a>
+      <a href="#how" class="btn-ghost">See How It Works</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">&#8734;</div><div class="stat-label">Files</div></div>
+    <div class="stat"><div class="stat-num">0ms</div><div class="stat-label">Upload Wait</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Private</div></div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>NO SERVER UPLOADS</span><span class="sep">&#10022;</span>
+    <span>SELECT SPECIFIC PAGES</span><span class="sep">&#10022;</span>
+    <span>DRAG TO REORDER</span><span class="sep">&#10022;</span>
+    <span>INSTANT DOWNLOAD</span><span class="sep">&#10022;</span>
+    <span>UNLIMITED FILES</span><span class="sep">&#10022;</span>
+    <span>100% FREE FOREVER</span><span class="sep">&#10022;</span>
+    <span>NO SERVER UPLOADS</span><span class="sep">&#10022;</span>
+    <span>SELECT SPECIFIC PAGES</span><span class="sep">&#10022;</span>
+    <span>DRAG TO REORDER</span><span class="sep">&#10022;</span>
+    <span>INSTANT DOWNLOAD</span><span class="sep">&#10022;</span>
+    <span>UNLIMITED FILES</span><span class="sep">&#10022;</span>
+    <span>100% FREE FOREVER</span><span class="sep">&#10022;</span>
+  </div>
+</div>
+
+<section id="features">
+  <div class="section-label">// WHY MERGO</div>
+  <h2 class="section-title">No Excuses.<br>Just Results.</h2>
+  <p class="section-sub">Everything you need. Nothing you don't.</p>
+  <div class="features-grid">
+    <div class="feature-card"><div class="feature-icon">&#128274;</div><div class="feature-name">Zero Upload</div><p class="feature-desc">Every byte stays on your machine. pdf-lib processes files entirely in the browser with zero network calls.</p></div>
+    <div class="feature-card"><div class="feature-icon">&#9889;</div><div class="feature-name">Instant Merge</div><p class="feature-desc">No queue, no waiting. Files merge in milliseconds using client-side processing.</p></div>
+    <div class="feature-card"><div class="feature-icon">&#128203;</div><div class="feature-name">Page Selector</div><p class="feature-desc">Pick exactly which pages go into the final document. Select all or go granular per file.</p></div>
+    <div class="feature-card"><div class="feature-icon">&#127919;</div><div class="feature-name">Drag Reorder</div><p class="feature-desc">Rearrange files in any sequence before merging. Full control over final page order.</p></div>
+    <div class="feature-card"><div class="feature-icon">&#128193;</div><div class="feature-name">Unlimited Files</div><p class="feature-desc">No artificial caps. Merge 2 or 200 PDFs — Mergo doesn't flinch.</p></div>
+    <div class="feature-card"><div class="feature-icon">&#128241;</div><div class="feature-name">Works Everywhere</div><p class="feature-desc">Desktop, tablet, mobile. Any modern browser. Open the file, start merging.</p></div>
+  </div>
+</section>
+
+<section id="merge">
+  <div class="section-label">// THE TOOL</div>
+  <h2 class="section-title">Merge Your PDFs</h2>
+  <p class="section-sub">Drop files, pick pages, set order, download.</p>
+  <div class="merge-workspace">
+    <div class="merge-left">
+      <div class="drop-zone" id="dropZone">
+        <input type="file" id="fileInput" multiple accept=".pdf" />
+        <div class="drop-icon">&#11015;</div>
+        <div class="drop-title">Drop PDFs Here</div>
+        <p class="drop-sub">or click to browse your files</p>
+        <button class="drop-btn" type="button" onclick="document.getElementById('fileInput').click()">Browse Files</button>
+      </div>
+      <div class="file-list" id="fileList"></div>
+      <div class="empty-hint" id="emptyHint">// no files loaded — add PDFs to begin</div>
+    </div>
+    <aside class="merge-panel">
+      <div class="panel-title">// MERGE CONTROL</div>
+      <div class="panel-stats">
+        <div class="pstat"><div class="pstat-val" id="statFiles">0</div><div class="pstat-key">Files</div></div>
+        <div class="pstat"><div class="pstat-val" id="statPages">0</div><div class="pstat-key">Pages</div></div>
+        <div class="pstat"><div class="pstat-val" id="statSize">0 KB</div><div class="pstat-key">Size</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="input-group">
+        <label class="input-label" for="outputName">Output Filename</label>
+        <input type="text" class="text-input" id="outputName" value="merged-document" placeholder="merged-document" />
+      </div>
+      <div class="divider"></div>
+      <div class="info-rows">
+        <div class="info-row"><span class="info-key">Processing</span><span class="info-val accent">&#9679; LOCAL</span></div>
+        <div class="info-row"><span class="info-key">Upload</span><span class="info-val accent">NONE</span></div>
+        <div class="info-row"><span class="info-key">Privacy</span><span class="info-val accent">SECURED</span></div>
+      </div>
+      <div class="divider"></div>
+      <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+      <button class="merge-btn" id="mergeBtn" disabled onclick="mergePDFs()">
+        <span class="spinner" id="spinner"></span>
+        <span id="btnText">Merge PDFs</span>
+      </button>
+      <div class="status-msg" id="statusMsg">Add at least 2 PDF files to begin</div>
+    </aside>
+  </div>
+</section>
+
+<section id="how">
+  <div class="section-label">// PROCESS</div>
+  <h2 class="section-title">Three Steps.<br>Zero Friction.</h2>
+  <div class="steps-grid">
+    <div class="step-card"><div class="step-num">01</div><div class="step-line"></div><div class="step-name">Add Files</div><p class="step-desc">Drop or browse your PDFs. Add as many as you need — no limit imposed.</p></div>
+    <div class="step-card"><div class="step-num">02</div><div class="step-line"></div><div class="step-name">Select Pages</div><p class="step-desc">Expand each file to pick exactly which pages go into the merge. Select all or be precise.</p></div>
+    <div class="step-card"><div class="step-num">03</div><div class="step-line"></div><div class="step-name">Download</div><p class="step-desc">Hit merge. Your file downloads instantly, assembled locally with zero server contact.</p></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-label">// ABOUT</div>
+  <h2 class="section-title">Built for People<br>Who Hate Bloat.</h2>
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="av-file"><span>&#128196;</span><span class="av-name">report-q1.pdf</span><span class="av-pages">12 pages</span></div>
+      <div class="av-file"><span>&#128196;</span><span class="av-name">appendix.pdf</span><span class="av-pages">4 pages</span></div>
+      <div class="av-file"><span>&#128196;</span><span class="av-name">cover-letter.pdf</span><span class="av-pages">1 page</span></div>
+      <div class="av-arrow">&#8595; MERGE &#8595;</div>
+      <div class="av-result">&#10022; MERGED.PDF — 17 pages &#10022;</div>
+    </div>
+    <div class="about-text">
+      <p>PDF tools online are broken. They upload your <strong>sensitive files</strong> to unknown servers, hide behind paywalls, and drown you in ads for a feature that should take two seconds.</p>
+      <p>Mergo is different — not because we say so, but because it's <strong>architecturally impossible</strong> for your files to leave your device. It uses pdf-lib, running entirely in your browser.</p>
+      <p>Contracts, medical records, financial docs — they <strong>stay where they belong</strong>. On your machine. Always.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">MERGO</div>
+  <div class="footer-center">
+    <div class="footer-note">All PDF processing is local. Zero data leaves your device.</div>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#merge">Merge</a>
+      <a href="https://github.com/Hopding/pdf-lib" target="_blank" rel="noopener">Powered by pdf-lib &#8599;</a>
+    </div>
+  </div>
+  <div class="footer-badge">v1.0.0</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
